@@ -247,7 +247,9 @@ impl ServiceBackend for ShareOjBackend {
         let samples = match self.api_samples(problem) {
             Ok(samples) => samples,
             Err(error) => {
-                tracing::warn!("ShareOJ sample API failed: {error:#}; trying the problem page");
+                tracing::info!(
+                    "ShareOJ sample API failed: {error:#}; falling back to HTML scraping"
+                );
                 match self
                     .http
                     .get(&problem.url)
