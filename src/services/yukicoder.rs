@@ -167,13 +167,17 @@ impl ServiceBackend for YukicoderBackend {
         let mut reference = Self::reference(&data)?;
         reference.contest_id = problem.contest_id.clone();
         let mut samples = Vec::new();
-        for sample in document.select(&selector(".sample")) {
+        for (index, sample) in document.select(&selector(".sample")).enumerate() {
             let pre = selector("pre");
             let mut blocks = sample.select(&pre);
-            let input = blocks.next().context("yukicoder sample input is missing")?;
-            let output = blocks
-                .next()
-                .context("yukicoder sample output is missing")?;
+            let (Some(input), Some(output)) = (blocks.next(), blocks.next()) else {
+                tracing::warn!(
+                    "Skipping yukicoder sample {} at {}: input or output is missing",
+                    index + 1,
+                    problem.url
+                );
+                continue;
+            };
             samples.push(Sample {
                 input: sample_text(input),
                 output: sample_text(output),
