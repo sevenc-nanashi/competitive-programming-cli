@@ -228,7 +228,7 @@ single_problem = "ruby setup_single_problem.rb"
 
 同じファイルが複数のテンプレートに存在する場合、下にあるテンプレートのファイルで上書きされます。
 
-例えば `bundle install` や `git clone https://github.com/atcoder/ac-library.git` を `[setup.workspace]` に置くと良いでしょう。
+例えば `bundle install` や `uv sync` を `[setup.workspace]` に置くと良いでしょう。
 
 <a id="login"></a>
 

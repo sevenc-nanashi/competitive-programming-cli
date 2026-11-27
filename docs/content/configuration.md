@@ -208,14 +208,6 @@ directory is absent, allowing setup entirely through commands.
 | `contest`        | `contest_template`        | Contest root                   |
 | `single_problem` | `single_problem_template` | Single problem root            |
 
-<!-- For `cpg prepare` with a problem URL, templates are copied in the order: -->
-<!-- `workspace`, `problem`, then `single_problem`. Setup commands run in the order -->
-<!-- `problem`, `workspace`, then `single_problem`. -->
-<!-- For a contest URL, `workspace` and `contest` templates are copied at the contest -->
-<!-- root before the `problem` template is copied into each problem directory. -->
-<!-- Each problem's setup runs there; after all problems are prepared, `workspace` -->
-<!-- setup runs, followed by `contest` setup at the contest root. -->
-
 Later templates overwrite earlier files with the same path.
 
 Template and setup commands are applied in this order:
@@ -230,7 +222,7 @@ Template and setup commands are applied in this order:
 - Run `[setup.contest]` in the contest root. (for contests)
 - Run `[setup.single_problem]` in the problem root. (for single problems)
 
-You would want to set `bundle install` or `git clone https://github.com/atcoder/ac-library.git` in the workspace template,
+You would want to set `bundle install` or `uv sync` in the workspace template,
 for example.
 
 ## Login
