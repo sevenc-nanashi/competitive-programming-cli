@@ -10,10 +10,10 @@ cargo install competitive-programming-cli
 cargo binstall competitive-programming-cli
 ```
 
-The release workflow builds the following archives, each with a SHA-256 checksum,
+The release workflow builds pre-built archives, each with a SHA-256 checksum,
 for the [releases page](https://github.com/sevenc-nanashi/competitive-programming-cli/releases).
 
-You can install those binaries manually or use [mise](https://mise.en.dev) or [packslip](https://packslip.dev) to install them:
+Install them manually, or with [mise](https://mise.en.dev) or [packslip](https://packslip.dev):
 
 ```bash
 # Using mise

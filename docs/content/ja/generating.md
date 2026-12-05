@@ -10,13 +10,13 @@
 # ジェネレーターを指定：
 cpg generate ./random.rb
 
-# ショートカット：
+# 短縮形：
 cpg g ./random.rb
 
 # 明示的にディレクトリを指定：
 cpg generate --dir ./random ./random.rb
 
-# コマンドラインの全体を指定：
+# コマンドを直接指定：
 cpg generate -- ruby ./random.rb
 ```
 
@@ -32,7 +32,7 @@ cpg generate --answer ./naive.rb
 # 短縮形：
 cpg g -a ./naive.rb
 
-# コマンドラインの全体を指定：
+# コマンドを直接指定：
 cpg generate --answer -- ruby ./naive.rb
 ```
 

@@ -8,7 +8,7 @@
 環境変数 `$CPG_CONFIG_HOME` で保存先を変更できます。
 XDG の環境変数が未設定の場合、設定ディレクトリは `~/.config/cpg`、データディレクトリは `~/.local/share/cpg` です。
 
-まず初めにセットアップを実行してください。
+まずセットアップを実行してください。
 
 ```bash
 cpg init
@@ -29,18 +29,10 @@ root = "/home/your-name/competitive-programming"
 
 - `$config/config.toml`: 設定ファイル。
 - `$config/config.local.toml`: `config.toml` をマシンごとに上書きする任意の設定ファイル。
-- `$config/workspace_template`: ワークスペースディレクトリのテンプレート。
-  - この中のファイルやディレクトリを「ワークスペーステンプレート」と呼びます。
-  - `Gemfile` や `Cargo.toml` など、ワークスペースのルートに置くファイルを配置します。
-- `$config/problem_template`: 問題ディレクトリのテンプレート。
-  - この中のファイルやディレクトリを「問題テンプレート」と呼びます。
-  - `solve.cpp` や `naive.rb` など、1問分のファイルを配置します。
-- `$config/contest_template`: コンテストディレクトリのテンプレート。
-  - この中のファイルやディレクトリを「コンテストテンプレート」と呼びます。
-  - ワークスペース設定を含む `Cargo.toml` など、コンテスト用のファイルを配置します。
-- `$config/single_problem_template`: 単独の問題ディレクトリのテンプレート。
-  - この中のファイルやディレクトリを「単独問題テンプレート」と呼びます。
-  - 単独の問題ディレクトリだけで完結させるためのファイルを配置します。たとえば、 `Cargo.toml` をCargo workspaceを使わない問題用に差し替えることができます。
+- `$config/workspace_template`（ワークスペーステンプレート）: `Gemfile` や `Cargo.toml` など、ワークスペースのルートに置くファイル。
+- `$config/problem_template`（問題テンプレート）: `solve.cpp` や `naive.rb` など、1問分のファイル。
+- `$config/contest_template`（コンテストテンプレート）: ワークスペース設定を含む `Cargo.toml` など、コンテスト用のファイル。
+- `$config/single_problem_template`（単独問題テンプレート）: Cargo workspace を使わない `Cargo.toml` など、単独の問題ディレクトリだけで完結させるためのファイル。
 
 各ディレクトリのパスは `cpg config` で確認できます。
 
@@ -87,7 +79,7 @@ kind = "command"
 command = "/mnt/c/Windows/System32/clip.exe"
 ```
 
-特に複数のマシンで cpg を使う場合、`config.local.toml` にマシン固有の設定を置くと便利です。
+複数マシンで使う場合、マシン固有の設定をここに分けられます。
 
 <a id="logging"></a>
 
@@ -112,8 +104,8 @@ CPG_LOG=off cpg list
 alphabetic = true
 ```
 
-接頭辞は `a`、…、`z`、`aa`、…の順になります。
-27問なら、ディレクトリ名は `_a_`、…、`_z_`、`aa_` のように、 `_` を余白として  
+接頭辞は `a`、…、`z`、`aa`、…の順になり、最も長い接頭辞に合わせて先頭を `_` で埋めます。
+27問なら、ディレクトリ名の先頭は `_a_`、…、`_z_`、`aa_` のようになります。
 デフォルトは `false` で、ゼロ埋めした数字を使います。
 
 <a id="clipboard"></a>
@@ -132,8 +124,8 @@ kind = "osc52"
 標準エラー出力に OSC 52 エスケープシーケンスを送り、ターミナルにテキストのコピーを要求します。
 ターミナルが OSC 52 に対応し、クリップボードへの書き込みを許可している必要があります。また、標準エラー出力の接続先がターミナルでなければなりません。
 
-デフォルトでは`cpg submit --clipboard` が失敗するとクリップボードを空にします。
-これはうっかり別の問題や無効なコードを提出してしまうのを防ぐためです。（クリップボードが空になる -> 空のものを提出しようとする -> ほとんどのジャッジは空の提出を拒否する）
+デフォルトでは `cpg submit --clipboard` が失敗するとクリップボードを空にします。
+別の問題や無効なコードを誤って提出するのを防ぐためです（ほとんどのジャッジは空の提出を拒否します）。
 この動作は次の設定で無効にできます。
 
 ```toml
@@ -164,7 +156,7 @@ UTF-8 のテキスト全体を改行を追加せずコマンドの標準入力�
 コマンドの標準出力と標準エラー出力は cpg の標準エラー出力に送られます。
 終了コードが `0` 以外ならコピー失敗として扱われます。
 
-例えば X11 では `command = "xclip -selection clipboard"` 、 WSL では `command = "/mnt/c/Windows/System32/clip.exe"` のように設定できます。
+例えば X11 では `command = "xclip -selection clipboard"`、WSL では `command = "/mnt/c/Windows/System32/clip.exe"` のように設定できます。
 
 <a id="remote-mode"></a>
 
@@ -181,7 +173,7 @@ SSH 越しに cpg を使うとき用に `--remote` オプションがありま�
 - `CPG_REMOTE` が `1` の場合。
 - コマンドラインで `--remote` を指定した場合。
 
-SSH の検出は`$config/config.toml` の次の設定で無効にできます。
+SSH の検出は `$config/config.toml` の次の設定で無効にできます。
 
 ```toml
 remote = "manual"
@@ -204,8 +196,8 @@ single_problem = "ruby setup_single_problem.rb"
 ```
 
 各キーにはコマンドまたはコマンドの配列を指定できます。
-スクリプトは対応するテンプレートディレクトリに置いてください。ファイルコピーはテンプレートのコピー後に行われます。
-テンプレートディレクトリが存在しなくてもコマンドは実行されるため、コマンドだけでセットアップすることもできます。
+スクリプトは対応するテンプレートディレクトリに置いてください。セットアップコマンドはテンプレートのコピー後に実行されるため、コピーされたスクリプトを利用できます。
+テンプレートディレクトリがなくてもコマンドは実行されるため、コマンドだけでセットアップできます。
 
 | キー             | テンプレート              | 作業ディレクトリ               |
 | ---------------- | ------------------------- | ------------------------------ |
@@ -241,7 +233,7 @@ cpg 自体はログインフォームを実装していません。
 Cookie ファイルの保存先はデフォルトで `$XDG_DATA_HOME/cpg/cookies`、パーミッションは `600` です。
 
 ```bash
-# Login to an online judge
+# オンラインジャッジにログイン：
 cpg login atcoder --cookie-file /path/to/cookies.txt
 ```
 
@@ -323,7 +315,7 @@ run = "{binary}"
 ### ビルドプロファイル
 
 `[language.<name>.profile.<profile>]` でコマンドを上書きできます。
-（コマンドやフラグを追加するのではなく、完全に置き換えます。）
+コマンドやフラグを追加するのではなく、設定全体を置き換えます。
 空文字列（`""`）または `false` で、継承したコマンドを無効にできます。
 
 ```toml
@@ -393,7 +385,7 @@ run = "{binary}"
 ### 提出言語 ID
 
 既存の言語の `submit` テーブルに、ジャッジの言語 ID を追加してください。
-例えば C++23 は以下のようにします：
+例えば C++23 は以下のようにします。
 
 ```toml
 [language.cpp.submit]
@@ -416,9 +408,8 @@ ID は数字の場合も引用符で囲んだ文字列にする必要があり�
 
 ### C++
 
-この設定は GCC と C++23 を使います。
-デフォルトのビルドではデバッグシンボルと [UndefinedBehaviorSanitizer](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html) を有効にします。
-`-fno-sanitize-recover=all` により、エラーを検出した時点でプログラムが停止し、テスト結果が `RE` になります。
+GCC（C++23）の設定例です。
+デフォルトビルドではデバッグシンボルと [UndefinedBehaviorSanitizer](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html) を有効にし、`-fno-sanitize-recover=all` でエラー検出時に停止させてテスト結果が `RE` になるようにしています。
 `fast` プロファイルは最適化を有効にし、`ONLINE_JUDGE` を定義します。
 
 ```toml
@@ -438,12 +429,12 @@ yukicoder = "cpp23"
 # atcoder = "6116" # C++23 (Clang 21.1.0)
 # yukicoder = "cpp-clang"
 #
-# ただし yukicoder 上の Clang は C++17 なので、コンパイルコマンドの `-std=c++23` を `-std=c++17` に変更する必要があリます。
+# ただし yukicoder 上の Clang は C++17 なので、コンパイルコマンドの `-std=c++23` を `-std=c++17` に変更する必要があります。
 ```
 
 ### Ruby
 
-コンパイルコマンドは `ruby -c` で構文を検査します。実行コマンドはスクリプトを実行します。
+`compile` に `ruby -c` を指定して構文を検査します。
 
 ```toml
 [language.ruby]
@@ -457,8 +448,6 @@ yukicoder = "ruby"
 ```
 
 ### Python
-
-実行コマンドは Python 3 でスクリプトを実行します。
 
 ```toml
 [language.python]
@@ -494,5 +483,5 @@ atcoder = "6017" # C++23 (GCC 15.2.0)
 yukicoder = "cpp23"
 ```
 
-提出時だけ展開するには、`preprocess` を `presubmit` に置き換えることができます。
+提出時だけ展開するには、`preprocess` を `presubmit` に置き換えます。
 ただし、ローカルのテストでは展開せずにヘッダーを読み込めるよう、コンパイルコマンドに `-I "$HOME/ac-library"` を追加する必要があります。

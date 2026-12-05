@@ -30,18 +30,10 @@ In addition to the configuration file, the following directories are created:
 
 - `$config/config.toml`: Configuration file.
 - `$config/config.local.toml`: Optional machine-specific overrides for `config.toml`.
-- `$config/workspace_template`: Template for workspace directory.
-  - Files and directories within this directory is called "workspace template".
-  - This should contain root files for your workspace, such as `Gemfile`, `Cargo.toml`, etc.
-- `$config/problem_template`: Template for problem directory.
-  - Files and directories within this directory is called "problem template".
-  - This should contain files for a single problem, such as `solve.cpp`, `naive.rb`, etc.
-- `$config/contest_template`: Template for contest directory.
-  - Files and directories within this directory is called "contest template".
-  - This should contain files for a contest, `Cargo.toml` with workspace configuration, etc.
-- `$config/single_problem_template`: Template for single problem directory.
-  - Files and directories within this directory is called "single problem template".
-  - This should contain files that makes single problem directory self-contained, such as overwriting `Cargo.toml` with one without workspace dependencies, etc.
+- `$config/workspace_template` (workspace template): Root files for a workspace, such as `Gemfile` or `Cargo.toml`.
+- `$config/problem_template` (problem template): Files for a single problem, such as `solve.cpp` or `naive.rb`.
+- `$config/contest_template` (contest template): Contest-level files, such as a workspace `Cargo.toml`.
+- `$config/single_problem_template` (single problem template): Files to make a single problem directory self-contained, such as a standalone `Cargo.toml`.
 
 These directories can be obtained by running `cpg config`:
 
@@ -127,9 +119,8 @@ support OSC 52 and allow clipboard writes, and the stderr stream must be a
 terminal.
 
 By default, clipboard contents are cleared when `cpg submit --clipboard` fails.
-This is to prevent accidentally submitting the wrong source, because you will
-paste the empty clipboard into the submission form, and many online judges reject
-empty submissions. You can disable this behavior with:
+This prevents accidentally submitting a stale solution, since most online judges
+reject empty submissions. You can disable this behavior with:
 
 ```toml
 [clipboard]
@@ -186,7 +177,7 @@ remote = "manual"
 
 You can put files in the template directories to copy them into the workspace or problem directories when preparing problems or contests.
 
-Also, you can run commands after copying templates by configuring `[setup]` to `$config/config.toml` to run shell commands after copying templates:
+You can also run shell commands after copying templates by configuring `[setup]` in `$config/config.toml`:
 
 ```toml
 [setup]
@@ -227,7 +218,7 @@ for example.
 
 ## Login
 
-This tool does not provide login form itself.
+This tool does not provide a login form itself.
 You need to prepare cookies for each online judge and save them in Netscape HTTP Cookie Format.
 For example, you can use [Get cookies.txt LOCALLY](https://github.com/kairi003/Get-cookies.txt-LOCALLY) extension.
 
@@ -290,7 +281,7 @@ by the source file's extension. These settings apply to solutions, generators, r
 
 In `compile` and `run`, `{input}` expands to the source path and `{binary}` to the same path with
 its final extension removed on Linux/macOS or replaced with `.exe` on Windows.
-Placeholder are automatically shell-quoted, so leave them unquoted.
+Placeholders are automatically shell-quoted, so leave them unquoted.
 
 When preprocessing is configured, `{input}` points to the transformed source.
 Direct commands after `--` do not use these language settings.
@@ -311,7 +302,7 @@ run = "{binary}"
 ### Build profiles
 
 Use `[language.<name>.profile.<profile>]` to override these commands.
-Note that this overrides the entire command, not appending extra commands or flags.
+This replaces the entire command rather than appending flags.
 You can use an empty string (`""`) or `false` to disable an inherited command.
 
 ```toml
@@ -370,7 +361,7 @@ compile = "g++ -std=c++23 -O2 -o {binary} {input}"
 run = "{binary}"
 ```
 
-The same placeholder is available in `presubmit`. Use `presubmit` instead of
+The same placeholders are available in `presubmit`. Use `presubmit` instead of
 `preprocess` to apply a transformation only when submitting.
 See the [ACL recipe](#expand-atcoder-library-headers) for an example.
 
@@ -423,7 +414,7 @@ yukicoder = "cpp23"
 
 ### Ruby
 
-The compile command checks syntax with `ruby -c`. The run command executes the script.
+Checks syntax with `ruby -c` before running.
 
 ```toml
 [language.ruby]
@@ -437,8 +428,6 @@ yukicoder = "ruby"
 ```
 
 ### Python
-
-The run command executes the script with Python 3.
 
 ```toml
 [language.python]

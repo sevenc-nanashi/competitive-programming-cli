@@ -5,7 +5,7 @@
 You can submit a solution to a problem using the `submit` command.
 
 ```bash
-# Submit a solution to a problem
+# Submit a solution
 cpg submit ./solution.cpp
 
 # Or shorthand
@@ -20,11 +20,11 @@ directory or its ancestors.
 You can also specify the problem URL using `--problem`.
 
 ```bash
-# Submit a solution to a problem in another directory
+# Specify the problem URL explicitly
 cpg submit ./solution.cpp --problem https://atcoder.jp/contests/abc473/tasks/abc473_f
 ```
 
-Note that you need to:
+Before submitting:
 
 - be logged in to the judge to submit, and
 - have configured [submission language ID](./configuration.md#submission-language-ids)

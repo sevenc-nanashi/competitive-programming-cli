@@ -9,7 +9,7 @@
 `test` コマンドで、サンプルケースを使って解答をテストできます。
 
 ```bash
-# サンプルケースを使って解答をテスト：
+# サンプルケースでテスト：
 cpg test ./solution.cpp
 
 # 短縮形：
@@ -25,14 +25,14 @@ cpg test --profile fast ./solution.cpp
 `--` の後ろに実行するコマンドを直接指定することもできます。
 
 ```bash
-# コマンドを直接指定して解答をテスト：
+# コマンドを直接指定：
 cpg test -- ruby ./solution.rb
 ```
 
 TLE や MLE を判定するには、`--time-limit` と `--memory-limit` で各ケースの実行時間とメモリの制限を指定できます。
 
 ```bash
-# TL を 2 秒、ML を 256 MB に設定して解答をテスト：
+# TL 2秒、ML 256 MB：
 cpg test --time-limit 2000 --memory-limit 256 ./solution.cpp
 ```
 
@@ -51,11 +51,11 @@ cpg test -j 4 ./solution.cpp
 cpg test --fast-fail ./solution.cpp
 ```
 
-浮動小数点数の比較では`--float-error` で許容誤差を指定できます。
+浮動小数点数の比較では `--float-error` で許容誤差を指定できます。
 想定出力と実際の出力の絶対誤差または相対誤差が、指定した値以下なら許容します。
 
 ```bash
-# 小数点誤差を 10^-6 まで許容して解答をテスト：
+# 誤差 10^-6 まで許容：
 cpg test --float-error 1e-6 ./solution.cpp
 
 # 絶対誤差のみを許容する場合：
@@ -71,7 +71,7 @@ cpg test --float-error 1e-6 --float-error-type relative ./solution.cpp
 ジャッジは正解なら終了コード `0`、不正解ならそれ以外を返す必要があります。
 
 ```bash
-# カスタムジャッジを使って解答をテスト：
+# カスタムジャッジを使う：
 cpg test --judge ./judge.rb ./solution.rb
 
 # 直接コマンドを指定してカスタムジャッジを使う場合：
@@ -123,7 +123,7 @@ cpg test -p outputs -n ./solution.cpp
 cpg test -p all -n --show-io always ./solution.cpp
 ```
 
-入力と想定出力は下揃え、想定出力と実際の出力は上揃えで表示されます。行番号は想定出力を基準に付けられます。
+入力と想定出力は下揃え、想定出力と実際の出力は上揃えで表示されます。
 
 ```text
   | Input:    | Expected output: | Actual output:
@@ -156,7 +156,6 @@ cpg test --strip-trailing-newline ./solution.cpp
 デフォルトで有効ですが、`--no-ignore-line-ending` で無効にできます。
 
 ```bash
-# CRLF と LF の違いを無視して解答をテスト：
 cpg test --ignore-line-ending ./solution.cpp
 ```
 
@@ -175,7 +174,6 @@ cpg はジャッジの出力に `<`、解答プログラムの出力に `>` を�
 ほかのテストコマンドと異なり、テストファイルがなくても実行できます。
 
 ```bash
-# インタラクティブ問題をカスタムジャッジでテスト：
 cpg test --interactive --judge ./judge.rb ./solution.rb
 ```
 

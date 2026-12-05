@@ -41,14 +41,14 @@ commands first. Direct commands after `--` do not require language settings.
 | Submit to an explicit problem        | `oj submit URL solution.cpp`                             | `cpg submit solution.cpp --problem URL`                 |
 
 1. While cpg supports compiling and testing a source file in one command, you can still specify a command to run directly (`cpg test -- ruby solution.rb`) or compile first and then test (`g++ solution.cpp -o solution && cpg test ./solution`).
-2. cpg generates random cases in the `random/` directory by default, but you can use `--test-dir` to specify a different location, including `test/`.
+2. cpg generates random cases in the `random/` directory by default, but you can use `--dir` to specify a different location, including `test/`.
 
 ## Differences when switching
 
 - Command line options are different. See [cpg commands](./command-reference.md) for details.
-- There are no template system for template files. cpg copies template files as they are.
+- There is no template system for template files. cpg copies template files as they are.
 - No `oj-template` equivalent.
-- No `oj downlload --system` equivalent.
+- No `oj download --system` equivalent.
 
 ## Migrating templates
 

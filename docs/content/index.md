@@ -33,7 +33,7 @@ features:
     link: workspaces.md
   - icon: "mdi:folder-multiple-outline"
     title: Fixed Directory Structure
-    details: Force directory structure for problems and contests for effortless management of problems and contests.
+    details: Use a fixed directory structure to keep problems and contests organized.
     link: "workspaces.md#workspace-root"
   - icon: "mdi:play-circle-outline"
     title: Compile and Test Solutions
@@ -48,7 +48,7 @@ features:
     details: Submit your solutions to online judges and watch the results in real-time.
     link: submissions.md
   - icon: "mdi:clipboard-check-outline"
-    title: Copy submission to Clipboard
+    title: Copy Submission to Clipboard
     details: Switch to clipboard submission mode for judges that require captcha verification, such as AtCoder's past contests.
     link: submissions.md#copy-a-solution-to-the-clipboard
 mdx: true

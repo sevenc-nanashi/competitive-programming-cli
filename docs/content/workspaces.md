@@ -12,7 +12,7 @@ cpg d https://atcoder.jp/contests/abc473/tasks/abc473_f
 cpg d https://atcoder.jp/contests/abc473/tasks/abc473_f -d samples
 ```
 
-Currently, `cpg download` supports following online judges:
+Currently, `cpg download` supports the following online judges:
 
 - AtCoder
 - AtCoder Problems (Virtual Contests)
@@ -23,7 +23,7 @@ Currently, `cpg download` supports following online judges:
 
 ## Workspace root
 
-The directory you downloaded a single problem or contest problems will be called a "workspace".
+The directory where you download a single problem or contest problems is called a "workspace".
 
 Workspaces will be located under the workspace root, which is configured in `~/.config/cpg/config.toml`.
 For example, if the workspace root is `~/competitive-programming`, a single problem
@@ -257,10 +257,9 @@ cpg list -f '{path}\t{path} ({title})' --delimiter null |
 
 This command is for piping the output to other commands, such as `fzf`.
 
-If you need more advanced formatting, you can use `--json` to output JSON for each record
-and parse it with `jq` or other JSON tools.
+For more complex formatting, use `--json` and parse the output with `jq` or similar tools.
 
-For example, you can create `ccd` command which changes the current working directory to the selected problem's directory.
+For example, you can create a `ccd` command that changes the current working directory to the selected problem's directory.
 
 ```bash
 ccd() {

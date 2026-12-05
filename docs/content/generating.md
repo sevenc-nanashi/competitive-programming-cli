@@ -22,7 +22,7 @@ cpg generate -- ruby ./random.rb
 default directory is `./random`. Files are named `random-0001.in`, incrementing
 past existing `.in` or `.out` files.
 
-After generating test cases, you can run naive solution against the generated test cases:
+After generating test cases, you can run a naive solution against them:
 
 ```bash
 # Run naive solution against the generated test cases

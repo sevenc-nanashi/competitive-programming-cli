@@ -25,7 +25,7 @@ features:
     title: Rust製
     details: |
       Rust製のシングルバイナリで配布されており、インストールが簡単で高速です。  
-      (もちろん問題を解く際の言語はRustに限りません！）
+      （もちろん問題を解く際の言語はRustに限りません！）
     link: ./ja/installation.md
   - icon: "mdi:download"
     title: 問題・コンテストのダウンロード
@@ -33,7 +33,7 @@ features:
     link: ./ja/workspaces.md
   - icon: "mdi:folder-multiple-outline"
     title: 強制されたディレクトリ構造
-    details: ディレクトリ構造を固定することで、簡単に問題やコンテストを管理できます。
+    details: ディレクトリ構造を固定して、問題やコンテストを管理できます。
     link: "./ja/workspaces.md#workspace-root"
   - icon: "mdi:play-circle-outline"
     title: 解法のコンパイル＋テスト
@@ -41,7 +41,7 @@ features:
     link: ./ja/testing.md
   - icon: "mdi:dice-multiple-outline"
     title: テストケースの生成
-    details: ランダムテスト・愚直解を用いたテストケースの生成が可能です。
+    details: ランダムテストや愚直解でテストケースを生成できます。
     link: ./ja/generating.md
   - icon: "mdi:send"
     title: 提出＋結果の確認
@@ -49,7 +49,7 @@ features:
     link: ./ja/submissions.md
   - icon: "mdi:clipboard-check-outline"
     title: クリップボード提出
-    details: Captchaが必要なサイト向けに、クリップボード提出モードに切り替えられます。特にAtCoderの過去問で役にたちます。
+    details: Captchaが必要なサイト向けに、クリップボード提出モードに切り替えられます。特にAtCoderの過去問で役に立ちます。
     link: ./ja/submissions.md#copy-a-solution-to-the-clipboard
 mdx: true
 ---

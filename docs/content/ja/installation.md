@@ -15,7 +15,7 @@ cargo binstall competitive-programming-cli
 ```
 
 リリースワークフローでビルドしたアーカイブと SHA-256 チェックサムは、[リリースページ](https://github.com/sevenc-nanashi/competitive-programming-cli/releases)で配布しています。
-[mise](https://mise.en.dev) や [packslip](https://packslip.dev) を使ってインストールすることもできます。
+[mise](https://mise.en.dev) や [packslip](https://packslip.dev) でもインストールできます。
 
 ```bash
 # mise
@@ -47,7 +47,7 @@ Bash では `~/.bashrc` に次を追加してください。
 source <(cpg completion bash)
 ```
 
-Zsh では `~/.zshrc` で補完を有効にしてからスクリプトを読み込みます。
+Zsh では `~/.zshrc` で補完を有効にしてからスクリプトを読み込んでください。
 
 ```zsh
 autoload -Uz compinit

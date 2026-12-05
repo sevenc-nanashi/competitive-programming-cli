@@ -13,7 +13,7 @@ cpg d https://atcoder.jp/contests/abc473/tasks/abc473_f
 cpg d https://atcoder.jp/contests/abc473/tasks/abc473_f -d samples
 ```
 
-現在、`cpg download` は以下のサイトに対応しています：
+現在、`cpg download` は以下のサイトに対応しています。
 
 - AtCoder
 - AtCoder Problems（Virtual Contests）
@@ -28,11 +28,11 @@ cpg d https://atcoder.jp/contests/abc473/tasks/abc473_f -d samples
 
 単独の問題やコンテストの問題をダウンロードしたディレクトリを「ワークスペース」と呼びます。
 
-ワークスペースは`~/.config/cpg/config.toml` で設定したワークスペースのルートに配置されます。  
+ワークスペースは `~/.config/cpg/config.toml` で設定したワークスペースのルートに配置されます。  
 たとえばルートが `~/competitive-programming` の場合、AtCoder の単独の問題は `~/competitive-programming/atcoder/problems/abc473_f`、コンテストは `~/competitive-programming/atcoder/contests/abc473` に配置されます。  
 この機能は [ghq](https://github.com/x-motemen/ghq) に強く影響を受けています（ghq は `$root/$host/$path` の形式で Git リポジトリを管理するツールで、たとえば `~/ghq/github.com/sevenc-nanashi/competitive-programming-cli` のように配置されます）。
 
-cpg をしばらく使うと、ワークスペースのルートは以下のようになるでしょう：
+cpg をしばらく使うと、ワークスペースのルートは以下のようになるでしょう。
 
 ```file-tree
 - ~/cpg/
@@ -81,7 +81,7 @@ cpg をしばらく使うと、ワークスペースのルートは以下のよ�
 2つ目以降は `sample-2.in`、`sample-2.out` のような名前になります。
 `.cpg.toml` には、サービス、問題 ID、正規 URL、タイトルに加え、該当する場合は元のコンテスト ID や内部 ID を記録します。
 
-テンプレートに関しては [テンプレートとセットアップコマンド](./configuration.md#templates-and-setup-commands) を参照してください。
+テンプレートの詳細は [テンプレートとセットアップコマンド](./configuration.md#templates-and-setup-commands) を参照してください。
 
 ```bash
 # AtCoder から問題をダウンロードしてセットアップする：
@@ -91,7 +91,7 @@ cpg prepare https://atcoder.jp/contests/abc473/tasks/abc473_f
 cpg p https://atcoder.jp/contests/abc473/tasks/abc473_f
 ```
 
-単独の問題のディレクトリは以下のようになります：
+単独の問題のディレクトリは以下のようになります。
 
 ```file-tree
 - abc473_f/
@@ -134,7 +134,7 @@ cpg p https://atcoder.jp/contests/abc473/tasks/abc473_f
 
 コンテストのメタデータには問題の順序を保った一覧を記録します。
 
-テンプレートに関しては [テンプレートとセットアップコマンド](./configuration.md#templates-and-setup-commands) を参照してください。
+テンプレートの詳細は [テンプレートとセットアップコマンド](./configuration.md#templates-and-setup-commands) を参照してください。
 
 ```bash
 # AtCoder からコンテストをダウンロードしてセットアップする：
@@ -144,7 +144,7 @@ cpg prepare https://atcoder.jp/contests/abc473
 cpg p https://atcoder.jp/contests/abc473
 ```
 
-コンテストのディレクトリは以下のようになります：
+コンテストのディレクトリは以下のようになります。
 
 ```file-tree
 - abc479/
@@ -180,7 +180,7 @@ cpg p https://atcoder.jp/contests/abc473
 
 ```bash
 cpg open
-# Or shorthand
+# 短縮形：
 cpg o
 ```
 
@@ -261,11 +261,11 @@ cpg list -f '{path}\t{path} ({title})' --delimiter null |
     fzf --read0 --delimiter=$'\t' --with-nth=2..
 ```
 
-このコマンドは`fzf` などのコマンドに出力をパイプで渡す用途を想定しています。
+このコマンドは `fzf` などのコマンドに出力をパイプで渡す用途を想定しています。
 
-より複雑な整形が必要な場合は、`--json` で各レコードを JSON として出力し、`jq` などの JSON ツールで処理できます。
+より複雑な整形が必要な場合は、`--json` で JSON 出力し、`jq` などで処理できます。
 
-選択した問題のディレクトリへ移動する `ccd` コマンドを作ることもできます：
+選択した問題のディレクトリへ移動する `ccd` コマンドを作ることもできます。
 
 ```bash
 ccd() {

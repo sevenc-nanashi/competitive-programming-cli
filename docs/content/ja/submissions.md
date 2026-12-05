@@ -7,7 +7,7 @@
 `submit` コマンドで問題に解答を提出できます。
 
 ```bash
-# 問題に解答を提出：
+# 提出：
 cpg submit ./solution.cpp
 
 # 短縮形：
@@ -21,11 +21,11 @@ cpg submit ./solution.cpp --open
 `--problem` で問題の URL を指定することもできます。
 
 ```bash
-# 問題の URL を指定して解答を提出：
+# URL を指定して提出：
 cpg submit ./solution.cpp --problem https://atcoder.jp/contests/abc473/tasks/abc473_f
 ```
 
-提出には事前に以下の設定が必要です：
+提出には事前に以下の設定が必要です。
 
 - 提出先のジャッジにログインする。
 - ファイル形式ごとに[提出言語 ID](./configuration.md#submission-language-ids)を設定するか、`--language ID` を指定する。
@@ -56,7 +56,7 @@ AtCoder の過去問など、CAPTCHA 認証が必要なジャッジで便利で�
 
 > [!TIP]
 > Codeforces では [codeforces-clipboard-submission.user.js](https://sevenc7c.com/competitive-programming-cli/codeforces-clipboard-submission.user.js) を使うと、ファイルを選択する代わりにコピーした解答を貼り付けられます。
-> リモートサーバーや WSL を使っている場合など、ブラウザーのファイル選択画面から解答ファイルにアクセスしにくい場合に便利です。  
+> リモートサーバーや WSL を使っているときなど、ブラウザーのファイル選択画面から解答ファイルにアクセスしにくい環境で便利です。  
 > インストールには [ScriptCat](https://scriptcat.org) や [Tampermonkey](https://www.tampermonkey.net) などのユーザースクリプトマネージャーが必要です。
 
 <a id="list-results-of-submissions"></a>

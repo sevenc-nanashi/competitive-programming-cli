@@ -7,7 +7,7 @@
 You can test a solution against the sample test cases using the `test` command.
 
 ```bash
-# Test a solution against the sample test cases
+# Run sample tests
 cpg test ./solution.cpp
 
 # Or shorthand
@@ -23,7 +23,7 @@ cpg test --profile fast ./solution.cpp
 Or you can specify the command to execute directly after `--`:
 
 ```bash
-# Test a solution against the sample test cases with custom command
+# Run a custom command
 cpg test -- ruby ./solution.rb
 ```
 
@@ -31,12 +31,11 @@ For TLE and MLE, you can use `--time-limit` and `--memory-limit` options
 to specify the time limit and memory limit for each test case.
 
 ```bash
-# Test a solution against the sample test cases with time limit of 2000ms and memory limit of 256MB
+# 2000ms time limit and 256MB memory limit
 cpg test --time-limit 2000 --memory-limit 256 ./solution.cpp
 ```
 
-Note that these limits are not precise and may vary depending on the system
-load and other factors.
+These limits are approximate and can vary with system load.
 
 You can use `--jobs N` (`-j N`) to run up to N test cases concurrently. The default is `1`.
 
@@ -48,15 +47,15 @@ You can use `--fast-fail` (`-f`) to stop starting new cases after the first fail
 With parallel jobs, cases already running finish and are included in the summary.
 
 ```bash
-# Test a solution against the sample test cases with fast failure
+# Stop after the first failure
 cpg test --fast-fail ./solution.cpp
 ```
 
-For floating point comparison, you can use `--float-error` option to specify the acceptable error for floating point comparison.
+For floating-point comparison, you can use the `--float-error` option to specify the acceptable error.
 It will allow if the absolute difference or relative difference between the expected output and the actual output is less than or equal to the specified error.
 
 ```bash
-# Test a solution against the sample test cases with floating point comparison
+# Allow up to 1e-6 error
 cpg test --float-error 1e-6 ./solution.cpp
 
 # Or allow absolute error only
@@ -73,7 +72,7 @@ If the judge command does not have these placeholders, cpg will append them to t
 Judges should return exit code 0 for accepted, otherwise return non-zero exit code for rejected.
 
 ```bash
-# Test a solution against the sample test cases with custom judge
+# Use a custom judge
 cpg test --judge ./judge.rb ./solution.rb
 
 # Or directly specify the command to execute for each test case
@@ -130,7 +129,6 @@ cpg test -p all -n --show-io always ./solution.cpp
 ```
 
 Input and expected output align at the bottom, and expected output and actual output align at the top.
-Queries are numbered relative to the expected output.
 
 ```text
   | Input:    | Expected output: | Actual output:
@@ -152,7 +150,7 @@ cpg test -H line ./solution.cpp
 cpg test -p all -n -H word ./solution.cpp
 ```
 
-For stripping trailing white-space in the output, you can use `--strip` option,
+To strip trailing whitespace in the output, you can use the `--strip` option,
 or `--strip-trailing-newline` (`-S`) to ignore only trailing CR and LF bytes
 in expected and actual output. Spaces, tabs, and internal newlines are preserved.
 
@@ -162,11 +160,10 @@ cpg test --strip ./solution.cpp
 cpg test --strip-trailing-newline ./solution.cpp
 ```
 
-For CRLF/LF insensitive comparison, you can use `--ignore-line-ending` option to ignore line ending differences between the expected output and the actual output.
-This is enabled by default, but you can disable it with `--no-ignore-line-ending` option.
+For CRLF/LF-insensitive comparison, you can use the `--ignore-line-ending` option to ignore line ending differences between the expected output and the actual output.
+This is enabled by default, but you can disable it with the `--no-ignore-line-ending` option.
 
 ```bash
-# Test a solution against the sample test cases with CRLF/LF insensitive comparison
 cpg test --ignore-line-ending ./solution.cpp
 ```
 
@@ -174,7 +171,7 @@ cpg test --ignore-line-ending ./solution.cpp
 
 <Asciinema src="/competitive-programming-cli/demo/interactive.cast" poster="npt:20" />
 
-You can test interactive problems with custom judge.
+You can test interactive problems with a custom judge.
 The judge's standard input will receive the output from the solution, and the judge's standard output will be sent to the solution's standard input.
 cpg will prefix `<` for the judge's output and `>` for the solution's output.
 The transcript is displayed after each case according to `--show-io`.
@@ -183,7 +180,6 @@ As with custom judges, a missing `.out` is replaced with an empty temporary file
 Unlike other test commands, this command can be run without test files.
 
 ```bash
-# Test an interactive problem with custom judge
 cpg test --interactive --judge ./judge.rb ./solution.rb
 ```
 
