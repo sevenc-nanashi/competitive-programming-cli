@@ -414,7 +414,7 @@ yukicoder = "cpp23"
 
 ### Ruby
 
-Checks syntax with `ruby -c` before running.
+You can add `ruby -c` to `compile` to check syntax.
 
 ```toml
 [language.ruby]

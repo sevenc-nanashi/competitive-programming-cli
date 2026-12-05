@@ -434,7 +434,7 @@ yukicoder = "cpp23"
 
 ### Ruby
 
-`compile` に `ruby -c` を指定して構文を検査します。
+`compile` に `ruby -c` などの構文チェックを指定できます。
 
 ```toml
 [language.ruby]
